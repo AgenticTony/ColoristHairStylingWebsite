@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   LUMINOUS EDITORIAL - Design System
+   Elite Hair Colorist Website
+   ======================================== */
+
+/* CSS Custom Properties */
+:root {
+  /* Colors */
+  --color-cream: #F9F7F4;
+  --color-paper: #FFFEF9;
+  --color-charcoal: #1A1A1A;
+  --color-graphite: #2D2D2D;
+  --color-copper: #B87333;
+  --color-champagne: #C9A962;
+  --color-rose: #E8D4D0;
+  --color-blush: #F5E6E0;
+  --color-success: #7C9A6E;
+  --color-error: #C45C5C;
+
+  /* Typography */
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-crimson: 'Crimson Pro', Georgia, serif;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 5rem;
+  --space-16: 8rem;
+  --space-20: 10rem;
+  --space-24: 12rem;
+
+  /* Animation */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 800ms;
+  --duration-slowest: 1200ms;
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-body;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-normal tracking-tight;
+  }
+
+  h1 {
+    @apply text-hero;
+  }
+
+  h2 {
+    @apply text-3xl;
+  }
+
+  h3 {
+    @apply text-2xl;
+  }
+
+  h4 {
+    @apply text-xl;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+
+  /* Links */
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  a:hover {
+    @apply text-copper;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-copper/20 text-charcoal;
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-copper ring-offset-2 ring-offset-cream;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Button - Primary */
+  .btn-primary {
+    @apply inline-flex items-center justify-center;
+    @apply bg-charcoal text-cream;
+    @apply px-8 py-4;
+    @apply text-sm font-medium tracking-wider uppercase;
+    @apply rounded-sm;
+    @apply transition-all duration-300;
+  }
+
+  .btn-primary:hover {
+    @apply bg-copper -translate-y-0.5 shadow-lg;
+  }
+
+  /* Button - Secondary */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center;
+    @apply bg-transparent text-charcoal;
+    @apply px-8 py-4;
+    @apply text-sm font-medium tracking-wider uppercase;
+    @apply border border-charcoal rounded-sm;
+    @apply transition-all duration-300;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-charcoal text-cream border-charcoal;
+  }
+
+  /* Button - Ghost */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2;
+    @apply text-charcoal;
+    @apply text-sm font-medium tracking-wider uppercase;
+    @apply relative;
+  }
+
+  .btn-ghost::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-copper;
+    @apply transition-all duration-300;
+  }
+
+  .btn-ghost:hover::after {
+    @apply w-full;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-paper rounded-lg overflow-hidden;
+    @apply transition-all duration-500;
+  }
+
+  .card:hover {
+    @apply -translate-y-2 shadow-xl;
+  }
+
+  /* Section Container */
+  .section {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-8;
+  }
+
+  /* Prose Container */
+  .prose-custom {
+    @apply max-w-prose mx-auto;
+  }
+
+  /* Grain Overlay */
+  .grain-overlay {
+    position: relative;
+  }
+
+  .grain-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Decorative Line */
+  .line-reveal {
+    @apply h-px bg-copper origin-left;
+    animation: revealLine 1s var(--ease-out-expo) forwards;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  /* Text Balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hide scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Animation Delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-800 { animation-delay: 800ms; }
+
+  /* Scroll margin for anchor links */
+  .scroll-mt-24 {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
