@@ -9,7 +9,7 @@ import { useState, useRef, useCallback } from 'react'
 import { motion, useMotionValue, useTransform, PanInfo } from 'framer-motion'
 import Image from 'next/image'
 import { SanityImage } from '@/types'
-import { urlFor } from '@/lib/sanity'
+import { urlFor, isValidSanityImage, PLACEHOLDER_BEFORE_IMAGE, PLACEHOLDER_AFTER_IMAGE } from '@/lib/sanity'
 
 interface BeforeAfterSliderProps {
   beforeImage: SanityImage
@@ -36,8 +36,8 @@ export default function BeforeAfterSlider({
   const x = useMotionValue(sliderPosition)
   const scaleX = useTransform(x, [0, 100], [0, 1])
 
-  const beforeUrl = (beforeImage && urlFor(beforeImage).url()) || 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&h=1000&fit=crop'
-  const afterUrl = (afterImage && urlFor(afterImage).url()) || 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=1000&fit=crop'
+  const beforeUrl = (beforeImage && isValidSanityImage(beforeImage) && urlFor(beforeImage).url()) || PLACEHOLDER_BEFORE_IMAGE
+  const afterUrl = (afterImage && isValidSanityImage(afterImage) && urlFor(afterImage).url()) || PLACEHOLDER_AFTER_IMAGE
 
   const handleMove = useCallback((clientX: number) => {
     if (!containerRef.current) return

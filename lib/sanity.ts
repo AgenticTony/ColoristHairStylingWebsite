@@ -28,14 +28,16 @@ export const client = createClient({
 const builder = imageUrlBuilder(client)
 
 /**
- * Placeholder image fallback for development
+ * Placeholder image fallbacks for development
  */
-const PLACEHOLDER_IMAGE = 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=1000&fit=crop'
+export const PLACEHOLDER_BEFORE_IMAGE = '/Before.png'
+export const PLACEHOLDER_AFTER_IMAGE = '/After.png'
+const PLACEHOLDER_IMAGE = PLACEHOLDER_AFTER_IMAGE
 
 /**
  * Check if an image source is a valid Sanity image reference
  */
-function isValidSanityImage(source: any): boolean {
+export function isValidSanityImage(source: any): boolean {
   if (!source?.asset?._ref) return false
   if (source.asset._ref === 'placeholder') return false
   // Valid Sanity refs start with 'image-' followed by a hash

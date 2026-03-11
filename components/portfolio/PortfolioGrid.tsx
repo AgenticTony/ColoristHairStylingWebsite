@@ -11,7 +11,7 @@ import { motion, AnimatePresence, useInView } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { PortfolioItem, PortfolioCategory } from '@/types'
-import { urlFor } from '@/lib/sanity'
+import { urlFor, isValidSanityImage, PLACEHOLDER_BEFORE_IMAGE, PLACEHOLDER_AFTER_IMAGE } from '@/lib/sanity'
 import { fadeUp, staggerContainer, staggerItem } from '@/lib/animations'
 
 const categoryLabels: Record<string, string> = {
@@ -45,13 +45,11 @@ interface PortfolioGridProps {
 interface LazyImageProps {
   src: string
   alt: string
-  width: number
-  height: number
   className?: string
   priority?: boolean
 }
 
-function LazyImage({ src, alt, width, height, className, priority = false }: LazyImageProps) {
+function LazyImage({ src, alt, className, priority = false }: LazyImageProps) {
   const [isLoaded, setIsLoaded] = useState(false)
   const [isInView, setIsInView] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -62,6 +60,9 @@ function LazyImage({ src, alt, width, height, className, priority = false }: Laz
       setIsInView(true)
     }
   }, [inView])
+
+  // Check if it's a local image (starts with /)
+  const isLocalImage = src.startsWith('/')
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
@@ -75,12 +76,12 @@ function LazyImage({ src, alt, width, height, className, priority = false }: Laz
           <Image
             src={src}
             alt={alt}
-            width={width}
-            height={height}
-            className={`transition-transform duration-700 hover:scale-105 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+            fill
+            className={`object-cover transition-transform duration-700 hover:scale-105 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setIsLoaded(true)}
             priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+            unoptimized={isLocalImage}
           />
         )}
       </motion.div>
@@ -110,8 +111,8 @@ function PortfolioGridItem({ item, index, aspectRatio, showSlider = false }: Por
   const [sliderPosition, setSliderPosition] = useState(50)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const afterUrl = (item.afterImage && urlFor(item.afterImage).url()) || 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=1000&fit=crop'
-  const beforeUrl = (item.beforeImage && urlFor(item.beforeImage).url()) || 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&h=1000&fit=crop'
+  const afterUrl = (item.afterImage && isValidSanityImage(item.afterImage) && urlFor(item.afterImage).url()) || PLACEHOLDER_AFTER_IMAGE
+  const beforeUrl = (item.beforeImage && isValidSanityImage(item.beforeImage) && urlFor(item.beforeImage).url()) || PLACEHOLDER_BEFORE_IMAGE
 
   const handleDrag = useCallback((clientX: number) => {
     if (!containerRef.current) return
@@ -150,9 +151,7 @@ function PortfolioGridItem({ item, index, aspectRatio, showSlider = false }: Por
             <LazyImage
               src={beforeUrl}
               alt={`${item.title} - Before`}
-              width={600}
-              height={aspectRatio === 'square' ? 600 : aspectRatio === '3/4' ? 800 : 750}
-              className="w-full h-full object-cover"
+              className="w-full h-full"
             />
             <span className="absolute bottom-3 left-3 px-3 py-1 bg-charcoal/70 backdrop-blur-sm rounded-full text-xs font-medium tracking-wider text-paper uppercase">
               Before
@@ -170,9 +169,7 @@ function PortfolioGridItem({ item, index, aspectRatio, showSlider = false }: Por
             <LazyImage
               src={afterUrl}
               alt={`${item.title} - After`}
-              width={600}
-              height={aspectRatio === 'square' ? 600 : aspectRatio === '3/4' ? 800 : 750}
-              className="w-full h-full object-cover"
+              className="w-full h-full"
             />
             <span className="absolute bottom-3 right-3 px-3 py-1 bg-copper/90 backdrop-blur-sm rounded-full text-xs font-medium tracking-wider text-paper uppercase">
               After

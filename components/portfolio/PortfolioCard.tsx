@@ -9,7 +9,7 @@ import { motion, useMotionValue, useTransform } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { PortfolioItem } from '@/types'
-import { urlFor } from '@/lib/sanity'
+import { urlFor, isValidSanityImage, PLACEHOLDER_AFTER_IMAGE } from '@/lib/sanity'
 
 interface PortfolioCardProps {
   item: PortfolioItem
@@ -50,7 +50,7 @@ export default function PortfolioCard({ item, index = 0 }: PortfolioCardProps) {
     mouseY.set(0)
   }
 
-  const imageUrl = (item.afterImage && urlFor(item.afterImage).url()) || 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=1000&fit=crop'
+  const imageUrl = (item.afterImage && isValidSanityImage(item.afterImage) && urlFor(item.afterImage).url()) || PLACEHOLDER_AFTER_IMAGE
 
   return (
     <motion.div
